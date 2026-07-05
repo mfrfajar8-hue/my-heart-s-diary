@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Heart's Diary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(145deg, #fce4ec 0%, #f8bbd0 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    .watermark {
+      position: fixed;
+      bottom: 16px;
+      right: 24px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: rgba(180, 80, 110, 0.25);
+      letter-spacing: 2px;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 6px 18px;
+      border-radius: 40px;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      z-index: 999;
+      pointer-events: none;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .container {
+      max-width: 780px;
+      width: 100%;
+      background: rgba(255, 240, 245, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 48px;
+      padding: 30px 28px 40px;
+      box-shadow: 0 25px 50px -8px rgba(140, 60, 80, 0.3), inset 0 2px 4px rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(255, 220, 230, 0.5);
+      transition: all 0.2s ease;
+      position: relative;
+      z-index: 10;
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: #6b2e4a;
+      text-align: center;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+      text-shadow: 0 4px 12px rgba(180, 80, 110, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    h1 small {
+      font-size: 1rem;
+      font-weight: 400;
+      background: rgba(200, 100, 130, 0.2);
+      padding: 4px 16px;
+      border-radius: 60px;
+      color: #7a4060;
+      letter-spacing: 0.5px;
+      backdrop-filter: blur(2px);
+    }
+
+    .subhead {
+      text-align: center;
+      color: #8a5a72;
+      font-weight: 400;
+      margin-bottom: 28px;
+      font-size: 1.1rem;
+      border-bottom: 1px dashed rgba(180, 80, 110, 0.2);
+      padding-bottom: 16px;
+    }
+
+    .diary-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .day-slider-area {
+      background: rgba(255, 220, 230, 0.4);
+      border-radius: 80px;
+      padding: 18px 22px 22px;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .day-label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      color: #4d2a3b;
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .day-label span:first-child {
+      background: #c97a9a;
+      color: white;
+      padding: 2px 18px;
+      border-radius: 60px;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 6px rgba(180, 80, 110, 0.3);
+    }
+
+    .day-label span:last-child {
+      opacity: 0.7;
+      font-weight: 400;
+    }
+
+    input[type=range] {
+      width: 100%;
+      height: 8px;
+      -webkit-appearance: none;
+      appearance: none;
+      background: linear-gradient(90deg, #e8b4c6, #c97a9a);
+      border-radius: 20px;
+      outline: none;
+      margin: 8px 0 6px;
+      transition: background 0.2s;
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      background: #fceaeff;
+      border-radius: 50%;
+      border: 2px solid #b35a7a;
+      box-shadow: 0 4px 10px rgba(150, 60, 90, 0.3);
+      cursor: pointer;
+      transition: 0.15s;
+      background: radial-gradient(circle at 30% 30%, #ffd9e5, #f2b6cc);
+    }
+
+    input[type=range]::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+      background: radial-gradient(circle at 30% 30%, #ffe2ec, #f2a8c4);
+    }
+
+    .diary-entry {
+      background: rgba(255, 252, 248, 0.6);
+      backdrop-filter: blur(4px);
+      border-radius: 32px;
+      padding: 22px 24px;
+      border: 1px solid rgba(255, 225, 235, 0.7);
+      box-shadow: 0 6px 18px rgba(130, 60, 80, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .diary-entry textarea {
+      width: 100%;
+      min-height: 140px;
+      background: transparent;
+      border: none;
+      resize: vertical;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: #2e1a24;
+      padding: 6px 4px;
+      font-weight: 400;
+      outline: none;
+      transition: 0.2s;
+      letter-spacing: 0.3px;
+    }
+
+    .diary-entry textarea::placeholder {
+      color: #b58a9c;
+      font-weight: 300;
+      font-style: italic;
+      opacity: 0.7;
+    }
+
+    .diary-entry textarea:focus {
+      background: rgba(255, 240, 245, 0.3);
+      border-radius: 20px;
+      padding: 6px 12px;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: rgba(255, 235, 240, 0.7);
+      border: 1px solid #dba8bb;
+      padding: 10px 20px;
+      border-radius: 60px;
+      font-weight: 600;
+      color: #4d2a3b;
+      font-size: 0.95rem;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 2px 8px rgba(150, 70, 90, 0.08);
+      cursor: pointer;
+      transition: 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .btn-primary {
+      background: #c97a9a;
+      border-color: #b35a7a;
+      color: white;
+      box-shadow: 0 6px 14px rgba(180, 80, 110, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: #b86484;
+      transform: scale(0.97);
+      box-shadow: 0 4px 10px rgba(180, 80, 110, 0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #c97a9a;
+    }
+
+    .btn-outline:hover {
+      background: rgba(200, 100, 130, 0.1);
+      border-color: #a85474;
+    }
+
+    .btn:active {
+      transform: scale(0.94);
+    }
+
+    .save-indicator {
+      font-size: 0.9rem;
+      color: #7a4a62;
+      background: rgba(255, 255, 255, 0.4);
+      padding: 4px 16px;
+      border-radius: 60px;
+      backdrop-filter: blur(2px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .floating-hearts {
+      position: relative;
+      height: 40px;
+      margin-top: 8px;
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      pointer-events: none;
+    }
+
+    .heart-float {
+      font-size: 1.8rem;
+      display: inline-block;
+      animation: floatHeart 3.5s infinite alternate ease-in-out;
+      opacity: 0.5;
+      filter: drop-shadow(0 4px 6px rgba(200, 80, 120, 0.2));
+    }
+
+    .heart-float:nth-child(1) { animation-delay: 0.0s; font-size: 2rem; opacity: 0.6; }
+    .heart-float:nth-child(2) { animation-delay: 0.6s; font-size: 1.6rem; opacity: 0.4; }
+    .heart-float:nth-child(3) { animation-delay: 1.2s; font-size: 2.2rem; opacity: 0.7; }
+    .heart-float:nth-child(4) { animation-delay: 0.3s; font-size: 1.9rem; opacity: 0.5; }
+    .heart-float:nth-child(5) { animation-delay: 1.8s; font-size: 1.5rem; opacity: 0.4; }
+
+    @keyframes floatHeart {
+      0% { transform: translateY(0px) scale(1) rotate(0deg); }
+      100% { transform: translateY(-18px) scale(1.1) rotate(6deg); }
+    }
+
+    @media (max-width: 550px) {
+      .container { padding: 20px 16px; }
+      h1 { font-size: 2rem; }
+      .action-bar { flex-direction: column; align-items: stretch; }
+      .btn-group { justify-content: center; }
+      .watermark { font-size: 0.9rem; bottom: 12px; right: 12px; padding: 4px 14px; }
+    }
+
+    .container {
+      animation: fadeSlide 0.6s ease-out;
+    }
+    @keyframes fadeSlide {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      background: #fce4ec;
+      border-radius: 20px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d9a0b6;
+      border-radius: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="watermark">✦ buatan fajar ✦</div>
+
+  <div class="container">
+    <h1>
+      💌 My Heart's Diary
+      <small>for you</small>
+    </h1>
+    <div class="subhead">🌷 tulis setiap hari, sampai kau melupakan seseorang</div>
+
+    <div class="diary-panel">
+      <div class="day-slider-area">
+        <div class="day-label">
+          <span id="dayDisplay">Hari ke-1</span>
+          <span id="dayCount">1 / 365</span>
+        </div>
+        <input type="range" id="daySlider" min="1" max="365" value="1" step="1">
+        <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: #9a6a7e; padding: 0 6px; margin-top: -2px;">
+          <span>awal</span>
+          <span>🌙</span>
+          <span>akhir</span>
+        </div>
+      </div>
+
+      <div class="diary-entry">
+        <textarea id="diaryText" placeholder="Tulis perasaanmu di sini... bagaimana hari ini? apa yang ingin kau sampaikan?"></textarea>
+      </div>
+
+      <div class="action-bar">
+        <div class="btn-group">
+          <button class="btn btn-primary" id="saveBtn">💾 Simpan</button>
+          <button class="btn btn-outline" id="resetBtn">↺ Reset hari ini</button>
+        </div>
+        <span class="save-indicator" id="saveStatus">📝 tulis sesuatu...</span>
+      </div>
+
+      <div class="floating-hearts">
+        <span class="heart-float">❤️</span>
+        <span class="heart-float">💖</span>
+        <span class="heart-float">💗</span>
+        <span class="heart-float">❤️‍🔥</span>
+        <span class="heart-float">💕</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const daySlider = document.getElementById('daySlider');
+      const dayDisplay = document.getElementById('dayDisplay');
+      const dayCount = document.getElementById('dayCount');
+      const diaryText = document.getElementById('diaryText');
+      const saveBtn = document.getElementById('saveBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const saveStatus = document.getElementById('saveStatus');
+
+      const STORAGE_KEY = 'myHeartsDiary_entries';
+      let entries = {};
+      let currentDay = 1;
+
+      function loadEntries() {
+        try {
+          const stored = localStorage.getItem(STORAGE_KEY);
+          if (stored) {
+            entries = JSON.parse(stored);
+            if (typeof entries !== 'object' || Array.isArray(entries)) entries = {};
+          } else {
+            entries = {};
+          }
+        } catch (e) {
+          entries = {};
+        }
+        // TIDAK ADA LAGI CONTOH TULISAN — SEMUA KOSONG
+      }
+
+      function persistEntries() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      }
+
+      function renderDay() {
+        dayDisplay.textContent = `Hari ke-${currentDay}`;
+        dayCount.textContent = `${currentDay} / 365`;
+
+        const content = entries[currentDay] || '';
+        diaryText.value = content;
+
+        if (daySlider.value != currentDay) {
+          daySlider.value = currentDay;
+        }
+
+        if (entries[currentDay] && entries[currentDay].trim() !== '') {
+          saveStatus.textContent = '💾 tersimpan';
+          saveStatus.style.color = '#4d2a3b';
+        } else {
+          saveStatus.textContent = '📝 tulis sesuatu...';
+          saveStatus.style.color = '#9a6a7e';
+        }
+      }
+
+      function saveCurrentEntry() {
+        const text = diaryText.value;
+        entries[currentDay] = text;
+        persistEntries();
+
+        if (text.trim() !== '') {
+          saveStatus.textContent = '✅ tersimpan';
+          saveStatus.style.color = '#3b7a5a';
+        } else {
+          saveStatus.textContent = '📭 kosong';
+          saveStatus.style.color = '#9a6a7e';
+        }
+        setTimeout(() => {
+          if (entries[currentDay] && entries[currentDay].trim() !== '') {
+            saveStatus.textContent = '💾 tersimpan';
+            saveStatus.style.color = '#4d2a3b';
+          } else {
+            saveStatus.textContent = '📝 tulis sesuatu...';
+            saveStatus.style.color = '#9a6a7e';
+          }
+        }, 1200);
+      }
+
+      function resetCurrentDay() {
+        if (currentDay) {
+          entries[currentDay] = '';
+          persistEntries();
+          renderDay();
+          saveStatus.textContent = '↺ direset';
+          saveStatus.style.color = '#b35a5a';
+          setTimeout(() => {
+            if (entries[currentDay] && entries[currentDay].trim() !== '') {
+              saveStatus.textContent = '💾 tersimpan';
+            } else {
+              saveStatus.textContent = '📝 tulis sesuatu...';
+              saveStatus.style.color = '#9a6a7e';
+            }
+          }, 1000);
+        }
+      }
+
+      daySlider.addEventListener('input', function(e) {
+        const newDay = parseInt(e.target.value, 10);
+        if (!isNaN(newDay) && newDay >= 1 && newDay <= 365) {
+          const currentText = diaryText.value;
+          entries[currentDay] = currentText;
+          persistEntries();
+
+          currentDay = newDay;
+          renderDay();
+        }
+      });
+
+      saveBtn.addEventListener('click', function() {
+        saveCurrentEntry();
+        saveBtn.style.transform = 'scale(0.94)';
+        setTimeout(() => saveBtn.style.transform = '', 150);
+      });
+
+      resetBtn.addEventListener('click', function() {
+        resetCurrentDay();
+        resetBtn.style.transform = 'scale(0.94)';
+        setTimeout(() => resetBtn.style.transform = '', 150);
+      });
+
+      let typingTimer = null;
+      diaryText.addEventListener('input', function() {
+        if (typingTimer) clearTimeout(typingTimer);
+        typingTimer = setTimeout(() => {
+          entries[currentDay] = diaryText.value;
+          persistEntries();
+          saveStatus.textContent = '⏳ menyimpan...';
+          saveStatus.style.color = '#8a5a72';
+          setTimeout(() => {
+            if (entries[currentDay] && entries[currentDay].trim() !== '') {
+              saveStatus.textContent = '💾 tersimpan';
+              saveStatus.style.color = '#4d2a3b';
+            } else {
+              saveStatus.textContent = '📝 tulis sesuatu...';
+              saveStatus.style.color = '#9a6a7e';
+            }
+          }, 400);
+          typingTimer = null;
+        }, 500);
+      });
+
+      function init() {
+        loadEntries();
+        currentDay = parseInt(daySlider.value, 10) || 1;
+        if (currentDay < 1) currentDay = 1;
+        if (currentDay > 365) currentDay = 365;
+        renderDay();
+        if (!diaryText.value && !entries[currentDay]) {
+          diaryText.value = '';
+        }
+        if (entries[currentDay] && entries[currentDay].trim() !== '') {
+          saveStatus.textContent = '💾 tersimpan';
+        } else {
+          saveStatus.textContent = '📝 tulis sesuatu...';
+        }
+      }
+
+      init();
+
+      window.addEventListener('beforeunload', function() {
+        if (currentDay) {
+          entries[currentDay] = diaryText.value;
+          persistEntries();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
